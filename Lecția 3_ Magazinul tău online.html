@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier HTML – lecția 3: magazinul tău</title>
+<meta name="claude:search" content="Lecție interactivă de HTML, CSS și puțin JavaScript pentru copii. Explică butoane, fundaluri, carduri de produs și un coș de cumpărături, cu exemple, laboratoare cu editor și rezultat în direct, indicii și un test grilă.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{--bg:#F3F6FF;--card:#fff;--fg:#1B2A4A;--mut:#5B6B8C;--line:#D6E0F5;--pri:#4F46E5;--pf:#fff;--ok:#16A34A;--okb:#DCFCE7;--bad:#DC2626;--badb:#FEE2E2;--sun:#FFC83D;--code:#17213A;--cf:#E7ECF7;--t:#FF8FA6;--a:#FFD479;--s:#8EE6B4;--c1:#4F46E5;--c2:#EC4899;--c3:#F59E0B;--c4:#10B981;--c5:#0EA5E9;
+--disp:'Baloo 2','Trebuchet MS',system-ui,sans-serif;--sans:'Nunito',system-ui,-apple-system,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--card:#18213A;--fg:#EDF1FB;--mut:#A3B0CC;--line:#2B3858;--pri:#818CF8;--pf:#0E1424;--okb:#13442A;--badb:#5B1A1A;--code:#0A0F1D}}
+:root[data-theme="dark"]{--bg:#0E1424;--card:#18213A;--fg:#EDF1FB;--mut:#A3B0CC;--line:#2B3858;--pri:#818CF8;--pf:#0E1424;--okb:#13442A;--badb:#5B1A1A;--code:#0A0F1D}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 1.08rem/1.65 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;gap:12px;align-items:center}
+.top b,.top span{font:800 1rem var(--disp);white-space:nowrap}
+.pbar{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .2s}
+.hero{text-align:center;padding:40px 18px 30px;background:linear-gradient(135deg,#EC4899,#4F46E5);color:#fff}
+.hero h1{font:800 clamp(2.2rem,8vw,3.5rem)/1.05 var(--disp);margin:6px 0}.hero p{max-width:38ch;margin:8px auto 18px;font-size:1.2rem}.hero .e{font-size:3.4rem}
+button{font:800 1.02rem var(--disp);cursor:pointer;border:0;border-radius:14px;padding:9px 18px;background:var(--pri);color:var(--pf);box-shadow:0 4px 0 rgba(0,0,0,.22);min-height:44px}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.22)}.hero button{background:#fff;color:#4F46E5}
+button.alt{background:var(--bg);color:var(--fg);border:3px solid var(--line);box-shadow:none}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px;display:flex;flex-direction:column;gap:22px}
+section{background:var(--card);border-radius:24px;padding:22px;border-top:8px solid var(--ac);box-shadow:0 6px 0 var(--line);--ac:var(--c1);min-width:0}
+.n{display:inline-flex;width:42px;height:42px;border-radius:50%;background:var(--ac);color:#fff;font:800 1.3rem var(--disp);align-items:center;justify-content:center;margin-right:8px;vertical-align:middle}
+h2{font:800 1.7rem/1.15 var(--disp);margin:0 0 8px}h3{font:800 1.25rem var(--disp);margin:20px 0 4px}p{margin:.55em 0}
+code{font:700 .92em var(--mono);background:var(--bg);padding:.1em .4em;border-radius:6px;word-break:break-word}
+.tip{background:var(--bg);border-left:6px solid var(--sun);border-radius:12px;padding:10px 14px;margin:14px 0}.tip.ok{border-color:var(--ok)}
+.code{background:var(--code);color:var(--cf);font:600 .98rem/1.6 var(--mono);padding:12px 14px;border-radius:14px;overflow-x:auto;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.code .t{color:var(--t)}.code .a{color:var(--a)}.code .s{color:var(--s)}
+.lbl{font:800 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}
+.g3{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}@media(max-width:700px){.g3{grid-template-columns:1fr}}.g3>div{min-width:0}
+.steps{display:grid;gap:10px;margin:12px 0}.steps>div{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:10px 14px}.steps>div>b{font:800 1.5rem/1.2 var(--disp);color:var(--ac);min-width:1.6em}
+.mock{border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.lab{border:3px solid var(--ac);border-radius:18px;padding:14px;margin:18px 0;background:var(--bg)}.lab>h3{margin:0 0 4px}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.lg{grid-template-columns:1fr}}.lg>div{min-width:0}
+textarea{width:100%;height:260px;font:600 .98rem/1.5 var(--mono);background:var(--code);color:var(--cf);border:0;border-radius:12px;padding:12px;resize:vertical;tab-size:2;white-space:pre}
+iframe{width:100%;height:260px;border:0;background:#fff;display:block}
+.tasks{list-style:none;padding:0;margin:12px 0}.tasks li{padding:8px 12px;border-radius:12px;background:var(--card);margin:6px 0;font-weight:700}.tasks li.d{background:var(--okb)}.tasks li::before{content:"⬜ "}.tasks li.d::before{content:"✅ "}
+.hint{font-weight:700;color:var(--mut);min-height:1.4em}
+.q{border:3px solid var(--line);border-radius:18px;padding:14px;margin:14px 0}.q>p{font-weight:800;margin:0 0 8px}
+.q .o{display:block;width:100%;text-align:left;margin:8px 0;background:var(--bg);color:var(--fg);border:3px solid var(--line);box-shadow:none;font:700 1rem var(--mono);word-break:break-word}.q .o.ok{background:var(--okb);border-color:var(--ok)}.q .o.no{background:var(--badb);border-color:var(--bad)}.q .w{font-weight:700;margin-top:6px}
+.score{text-align:center;font:800 1.5rem var(--disp);padding:18px;border-radius:18px;background:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.sol{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="top"><b>🌐 Atelier HTML</b><div class="pbar"><i id="pg"></i></div><span id="tc">🎯 0/0</span></div>
+<header class="hero"><div class="e">🛍️</div><h1>Lecția 3: Magazinul tău online</h1><p>Butoane, fundaluri, carduri cu poze și un coș care numără singur.</p><button onclick="document.getElementById('s1').scrollIntoView()">Începem! 👇</button></header>
+<main>
+
+<section id="s1" style="--ac:var(--c1)"><h2><span class="n">1</span>Butoane</h2>
+<div class="tip">🗺️ <b>Harta lecției:</b> 1 butoane · 2 fundal · 3 card de produs · 4 coșul (JavaScript) · 5 magazinul tău · 6 test.</div>
+<p>Un buton se face cu <code>button</code>. Are început și sfârșit, iar textul stă între ele. Îl poți colora cu <code>style</code>, ca pe orice element.</p>
+<div id="e1"></div>
+<div class="steps"><div><b>🎨</b><span><code>border-radius</code> rotunjește colțurile. <code>border:0</code> scoate chenarul gri.</span></div><div><b>👆</b><span><code>onclick</code> spune ce se întâmplă <b>când apeși</b>. Mai jos, <code>this</code> înseamnă „butonul acesta”, iar <code>textContent</code> este textul lui.</span></div></div>
+<div id="lab1"></div>
+</section>
+
+<section id="s2" style="--ac:var(--c2)"><h2><span class="n">2</span>Fundalul paginii</h2>
+<p>Până acum puneai <code>style</code> pe fiecare etichetă. Dacă vrei să schimbi <b>toată pagina</b>, scrii o dată o regulă într-un bloc <code>style</code>. Se scrie așa: <b>ce element</b> { proprietate: valoare; }</p>
+<div id="e2"></div>
+<div class="tip">💡 <code>linear-gradient(135deg, culoare1, culoare2)</code> face un fundal care trece lin de la o culoare la alta. Poți pune oricâte culori. Culoarea textului se schimbă tot cu <code>color</code>.</div>
+<div id="lab2"></div>
+</section>
+
+<section id="s3" style="--ac:var(--c3)"><h2><span class="n">3</span>Cardul unui produs</h2>
+<p>Într-un magazin, fiecare produs stă într-o „carte de vizită”: poză, nume, preț, buton. Le punem pe toate într-un <code>div</code> și îl facem să arate ca un card:</p>
+<div class="steps"><div><b>📦</b><span><code>padding</code>: aer în interior. <code>width</code>: lățimea cardului.</span></div><div><b>⭕</b><span><code>border-radius</code>: colțuri rotunjite.</span></div><div><b>🌫️</b><span><code>box-shadow</code>: umbră. Se scrie <code>0 4px 10px rgba(0,0,0,.2)</code> (mutare pe orizontală, mutare pe verticală, cât de încețoșată, culoarea).</span></div></div>
+<div id="e3"></div>
+<div id="lab3"></div>
+</section>
+
+<section id="s4" style="--ac:var(--c4)"><h2><span class="n">4</span>Coșul: puțin JavaScript</h2>
+<p>HTML și CSS arată lucruri, dar nu <b>numără</b>. Pentru asta folosim <b>JavaScript</b>, scris între <code>&lt;script&gt;</code> și <code>&lt;/script&gt;</code>. Ai nevoie de trei idei:</p>
+<div class="steps"><div><b>📦</b><span><b>Variabilă</b>: o cutie cu un număr. <code>var n = 0;</code></span></div><div><b>⚙️</b><span><b>Funcție</b>: o rețetă cu nume. <code>function adauga(){ … }</code> Se rulează când o chemi.</span></div><div><b>✍️</b><span><b>Scrie în pagină</b>: <code>document.getElementById("n").textContent = n;</code> găsește elementul cu <code>id="n"</code> și îi schimbă textul.</span></div></div>
+<div id="e4"></div>
+<div class="tip ok">✅ Fluxul: apeși butonul → <code>onclick</code> cheamă funcția → funcția mărește <code>n</code> → scrie noul număr în pagină.</div>
+<div id="lab4"></div>
+</section>
+
+<section id="s5" style="--ac:var(--c5)"><h2><span class="n">5</span>Magazinul tău 🏆</h2>
+<p>Acum le pui pe toate cap la cap. Poze disponibile: <code>pisica.png</code>, <code>caine.png</code>, <code>floare.png</code>, <code>pizza.png</code>. Poți încărca și poza ta:</p>
+<p><label class="lbl" style="cursor:pointer">📷 Încarcă o poză: <input type="file" id="fi" accept="image/*"></label> <b id="fn"></b><br><small>În editor o chemi cu <code>src="pozamea.jpg"</code>.</small></p>
+<div id="lab5"></div>
+</section>
+
+<section id="s6" style="--ac:var(--c1)"><h2><span class="n">6</span>Recapitulare și test 🎯</h2>
+<div class="steps"><div><b>🔘</b><span><code>button</code> + <code>onclick</code> = buton care face ceva.</span></div><div><b>🎨</b><span><code>&lt;style&gt; body{background:…} &lt;/style&gt;</code> schimbă toată pagina.</span></div><div><b>🃏</b><span>Card: <code>div</code> + <code>padding</code>, <code>border-radius</code>, <code>box-shadow</code>.</span></div><div><b>🛒</b><span>Coș: variabilă + funcție + <code>getElementById(…).textContent</code>.</span></div></div>
+<div id="quiz"></div><div class="score" id="score" hidden></div>
+</section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+function hl(s){return esc(s).replace(/(&lt;\/?[a-z0-9!]+)|(&gt;)|( [a-z-]+)=("[^"]*")/gi,function(m,x,y,c,d){return (x||y)?'<span class="t">'+m+'</span>':' <span class="a">'+c.trim()+'</span>=<span class="s">'+d+'</span>'})}
+var IM={pisica:['🐱','#FFD479'],caine:['🐶','#8EE6B4'],floare:['🌸','#FF8FA6'],pizza:['🍕','#9ED8FF']},MY='',UPS=[];
+function uri(n){var v=IM[n];return 'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" rx="24" fill="'+v[1]+'"/><text x="100" y="135" font-size="110" text-anchor="middle">'+v[0]+'</text></svg>')}
+function fake(c){return c.replace(/src=(["'])(?:poze\/)?([a-z]+)\.(?:png|jpe?g|svg|webp)\1/gi,function(m,q,n){if(n=='pozamea'&&MY)return 'src="'+MY+'"';return IM[n]?'src="'+uri(n)+'"':m})}
+function doc(c){return '<meta charset="utf-8"><body style="font-family:Arial,sans-serif;margin:12px;color:#111">'+fake(c)}
+$('fi').onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,600/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);MY=c.toDataURL('image/jpeg',.85);$('fn').textContent='✅ Gata! Folosește src="pozamea.jpg"';UPS.forEach(function(u){u()})};im.src=r.result};r.readAsDataURL(f)};
+function ex(id,code,h){var e=$(id);e.className='g3';e.innerHTML='<div><div class="lbl">Cod</div><div class="code">'+hl(code)+'</div></div><div><div class="lbl">Rezultat (apasă, încearcă!)</div><div class="mock"><iframe sandbox="allow-scripts" title="Exemplu" style="height:'+(h||200)+'px" srcdoc="'+esc(doc(code)).replace(/"/g,'&quot;')+'"></iframe></div></div>'}
+var total=0,doneN=0;
+function lab(id,o){total+=o.tasks.length;var host=$(id),ok=[];host.className='lab';
+ host.innerHTML='<h3>🧪 '+o.title+'</h3><p>'+o.intro+'</p><div class="lg"><div><div class="lbl">✏️ Editor: scrie aici</div><textarea spellcheck="false" aria-label="Editor de cod"></textarea></div><div><div class="lbl">👀 Rezultat în browser</div><div class="mock"><iframe sandbox="allow-scripts" title="Rezultat"></iframe></div></div></div><ul class="tasks"></ul><div class="row"><button class="alt rs">↺ Începe din nou</button><button class="alt hb">💡 Indiciu</button><button class="alt sb">✅ Arată rezolvarea</button></div><div class="hint"></div><div class="sol" hidden></div>';
+ var ta=host.querySelector('textarea'),fr=host.querySelector('iframe'),ul=host.querySelector('.tasks'),hn=host.querySelector('.hint'),sl=host.querySelector('.sol');
+ var lis=o.tasks.map(function(t){var l=document.createElement('li');l.innerHTML=t.t;ul.appendChild(l);return l});
+ function up(){var c=ta.value,d=new DOMParser().parseFromString(c,'text/html');fr.srcdoc=doc(c);
+  o.tasks.forEach(function(t,k){var y=false;try{y=!!t.f(d,c)}catch(e){}lis[k].className=y?'d':'';if(y&&!ok[k]){ok[k]=1;doneN++}if(!y&&ok[k]){ok[k]=0;doneN--}});sc()}
+ ta.value=o.start;ta.oninput=up;ta.onkeydown=function(e){if(e.key==='Tab'){e.preventDefault();ta.setRangeText('  ',ta.selectionStart,ta.selectionEnd,'end');up()}};
+ host.querySelector('.rs').onclick=function(){ta.value=o.start;hn.innerHTML='';sl.hidden=true;up()};
+ host.querySelector('.hb').onclick=function(){var k=o.tasks.findIndex(function(t,j){return !ok[j]});hn.innerHTML=k<0?'🎉 Ai terminat toate provocările!':'💡 <b>Pasul '+(k+1)+':</b> scrie acest cod<div class="code">'+hl(o.tasks[k].h)+'</div>'};
+ host.querySelector('.sb').onclick=function(){sl.hidden=!sl.hidden;if(!sl.hidden){sl.innerHTML='<div class="lbl">Rezolvarea completă</div><div class="code">'+hl(o.sol)+'</div><button class="alt put">⬇ Pune rezolvarea în editor</button>';sl.querySelector('.put').onclick=function(){ta.value=o.sol;up()}}};
+ UPS.push(up);up()}
+function sc(){$('tc').textContent='🎯 '+doneN+'/'+total}
+var q1=function(d,t){return d.querySelector(t)},qa=function(d,t){return d.querySelectorAll(t).length};
+var SC='</scr'+'ipt>';
+/* exemple */
+ex('e1','<button>Simplu</button>\n<button style="background-color:#EC4899; color:white; border:0; border-radius:20px; padding:10px 20px">Roz rotund</button>\n<button onclick="this.textContent=\'Apăsat! 🎉\'">Apasă-mă</button>',150);
+ex('e2','<style>\n  body{\n    background:linear-gradient(135deg,#0EA5E9,#EC4899);\n    color:white;\n  }\n</style>\n<h2>Pagină colorată</h2>\n<p>Tot fundalul s-a schimbat dintr-o singură regulă.</p>',180);
+ex('e3','<div style="width:140px; padding:14px; border-radius:16px; box-shadow:0 4px 10px rgba(0,0,0,.25); text-align:center">\n  <img src="pizza.png" alt="Pizza" width="100">\n  <h3>Pizza</h3>\n  <p>15 lei</p>\n  <button>Adaugă</button>\n</div>',280);
+ex('e4','<p>Produse în coș: <b id="n">0</b></p>\n<button onclick="adauga()">Adaugă în coș</button>\n<script>\n  var n = 0;\n  function adauga(){\n    n = n + 1;\n    document.getElementById("n").textContent = n;\n  }\n'+SC,200);
+/* laboratoare */
+var S=function(e,r){return !!e&&r.test(e.getAttribute('style')||'')};
+lab('lab1',{title:'Laborator 1: butoanele mele',intro:'Pornești de la un buton simplu. Fă-l frumos și fă-l să reacționeze.',start:'<h2>Butoane</h2>\n<button>Apasă-mă</button>\n',
+sol:'<h2>Butoane</h2>\n<button onclick="this.textContent=\'Mulțumesc!\'" style="background-color:#EC4899; color:white; border:0; border-radius:20px; padding:10px 20px">Apasă-mă</button>\n<button>Al doilea</button>',tasks:[
+{t:'Dă butonului un fundal: <code>background-color</code>.',h:'<button style="background-color:#EC4899">Apasă-mă</button>',f:function(d){return S(q1(d,'button'),/background(-color)?\s*:/)}},
+{t:'Rotunjește-l cu <code>border-radius</code>.',h:'<button style="border-radius:20px">…</button>',f:function(d){return S(q1(d,'button'),/border-radius\s*:\s*[1-9]/)}},
+{t:'Fă-l să reacționeze: <code>onclick="this.textContent=\'Mulțumesc!\'"</code>.',h:'<button onclick="this.textContent=\'Mulțumesc!\'">Apasă-mă</button>',f:function(d){var b=q1(d,'button');return b&&/textContent|innerHTML/.test(b.getAttribute('onclick')||'')}},
+{t:'Adaugă un al doilea buton.',h:'<button>Al doilea</button>',f:function(d){return qa(d,'button')>=2}}]});
+lab('lab2',{title:'Laborator 2: pagina colorată',intro:'Schimbă fundalul și culoarea textului pentru toată pagina.',start:'<h2>Pagina mea</h2>\n<p>Fundalul e alb și plictisitor.</p>\n',
+sol:'<style>\n  body{\n    background:linear-gradient(135deg,#F59E0B,#EC4899);\n    color:white;\n  }\n</style>\n<h2>Pagina mea</h2>\n<p>Fundalul e alb și plictisitor.</p>',tasks:[
+{t:'Adaugă un bloc <code>&lt;style&gt; … &lt;/style&gt;</code> cu regula <code>body{ }</code>.',h:'<style>\n  body{\n    \n  }\n</style>',f:function(d,c){return /<style[^>]*>[\s\S]*body\s*\{[\s\S]*\}[\s\S]*<\/style>/i.test(c)}},
+{t:'În regulă, pune un <code>background-color</code> sau <code>background</code>.',h:'body{ background-color:#FFD479; }',f:function(d,c){return /body\s*\{[^}]*background(-color)?\s*:/i.test(c)}},
+{t:'Folosește <code>linear-gradient(…)</code> cu două culori.',h:'background:linear-gradient(135deg,#F59E0B,#EC4899);',f:function(d,c){return /linear-gradient\([^)]*,[^)]*\)/i.test(c)}},
+{t:'Schimbă culoarea textului cu <code>color</code>.',h:'body{ color:white; }',f:function(d,c){return /body\s*\{[^}]*(^|[;{\s])color\s*:/i.test(c)}}]});
+lab('lab3',{title:'Laborator 3: cardul de produs',intro:'Transformă un div simplu într-un card frumos, cu poză.',start:'<div>\n  <h3>Pizza</h3>\n  <p>15 lei</p>\n</div>\n',
+sol:'<div style="width:140px; padding:14px; border-radius:16px; box-shadow:0 4px 10px rgba(0,0,0,.25); text-align:center">\n  <img src="pizza.png" alt="Pizza" width="100">\n  <h3>Pizza</h3>\n  <p>15 lei</p>\n  <button>Adaugă</button>\n</div>',tasks:[
+{t:'Pune în div o poză <code>pizza.png</code> cu <code>alt</code>.',h:'<img src="pizza.png" alt="Pizza" width="100">',f:function(d){return !!q1(d,'div img[alt]')}},
+{t:'Dă div-ului <code>padding</code> și <code>border-radius</code>.',h:'<div style="padding:14px; border-radius:16px">',f:function(d){var e=q1(d,'div');return S(e,/padding\s*:\s*[1-9]/)&&S(e,/border-radius\s*:\s*[1-9]/)}},
+{t:'Adaugă o umbră: <code>box-shadow:0 4px 10px rgba(0,0,0,.25)</code>.',h:'<div style="box-shadow:0 4px 10px rgba(0,0,0,.25)">',f:function(d){return S(q1(d,'div'),/box-shadow\s*:/)}},
+{t:'Limitează lățimea cu <code>width:140px</code> și centrează textul.',h:'<div style="width:140px; text-align:center">',f:function(d){var e=q1(d,'div');return S(e,/width\s*:\s*\d/)&&S(e,/text-align\s*:\s*center/)}},
+{t:'Adaugă un <code>button</code> în card.',h:'<button>Adaugă</button>',f:function(d){return !!q1(d,'div button')}}]});
+lab('lab4',{title:'Laborator 4: coșul care numără',intro:'Scheletul e gata. Lipsește funcția care mărește numărul și îl scrie în pagină.',start:'<p>Produse în coș: <b id="n">0</b></p>\n<button>Adaugă în coș</button>\n\n<script>\n  var n = 0;\n'+SC,
+sol:'<p>Produse în coș: <b id="n">0</b></p>\n<button onclick="adauga()">Adaugă în coș</button>\n\n<script>\n  var n = 0;\n  function adauga(){\n    n = n + 1;\n    document.getElementById("n").textContent = n;\n  }\n'+SC,tasks:[
+{t:'Scrie în script o funcție: <code>function adauga(){ }</code>.',h:'function adauga(){\n  \n}',f:function(d,c){return /function\s+adauga\s*\(\s*\)\s*\{/.test(c)}},
+{t:'În funcție, mărește numărul: <code>n = n + 1;</code>.',h:'n = n + 1;',f:function(d,c){return /function\s+adauga[^{]*\{[\s\S]*(n\s*=\s*n\s*\+\s*1|n\s*\+\+|n\s*\+=\s*1)/.test(c)}},
+{t:'Scrie numărul în pagină: <code>document.getElementById("n").textContent = n;</code>.',h:'document.getElementById("n").textContent = n;',f:function(d,c){return /getElementById\(\s*["']n["']\s*\)\s*\.\s*(textContent|innerHTML)\s*=\s*n/.test(c)}},
+{t:'Leagă butonul de funcție: <code>onclick="adauga()"</code>.',h:'<button onclick="adauga()">Adaugă în coș</button>',f:function(d){var b=q1(d,'button');return b&&/adauga\s*\(\s*\)/.test(b.getAttribute('onclick')||'')}}]});
+lab('lab5',{title:'Proiect: magazinul meu',intro:'Construiește-ți magazinul. Fiecare sarcină se bifează singură când codul e bun. Alege ce produse vrei!',start:'<h2 style="text-align:center">🛍️ Magazinul meu</h2>\n\n',
+sol:'<style>\n  body{background:linear-gradient(135deg,#0EA5E9,#EC4899); font-family:Arial}\n</style>\n<h2 style="text-align:center; color:white">🛍️ Magazinul meu</h2>\n<div style="display:flex; gap:16px; justify-content:center">\n  <div style="background:white; color:#111; width:130px; padding:12px; border-radius:16px; text-align:center">\n    <img src="pizza.png" alt="Pizza" width="90">\n    <p>15 lei</p>\n    <button onclick="adauga(15)">Adaugă</button>\n  </div>\n  <div style="background:white; color:#111; width:130px; padding:12px; border-radius:16px; text-align:center">\n    <img src="floare.png" alt="Floare" width="90">\n    <p>10 lei</p>\n    <button onclick="adauga(10)">Adaugă</button>\n  </div>\n</div>\n<h3 style="text-align:center; color:white">🛒 Total: <span id="t">0</span> lei</h3>\n<script>\n  var t = 0;\n  function adauga(pret){\n    t = t + pret;\n    document.getElementById("t").textContent = t;\n  }\n'+SC,tasks:[
+{t:'Fundal pentru pagină: un bloc <code>style</code> cu <code>body{ background… }</code>.',h:'<style>\n  body{ background:linear-gradient(135deg,#0EA5E9,#EC4899); }\n</style>',f:function(d,c){return /body\s*\{[^}]*background/i.test(c)}},
+{t:'Cel puțin <b>2 produse</b>, fiecare cu poză (<code>img</code> cu <code>alt</code>) într-un <code>div</code>.',h:'<div style="…">\n  <img src="pizza.png" alt="Pizza" width="90">\n  <p>15 lei</p>\n</div>',f:function(d){return qa(d,'div img[alt]')>=2}},
+{t:'Cardurile au <code>border-radius</code> și <code>padding</code> în <code>style</code>.',h:'<div style="padding:12px; border-radius:16px; background:white; color:#111">',f:function(d){var v=d.querySelectorAll('div');return [].filter.call(v,function(e){return S(e,/border-radius/)&&S(e,/padding/)}).length>=2}},
+{t:'Cardurile sunt unul lângă altul: <code>display:flex</code> pe părinte.',h:'<div style="display:flex; gap:16px">',f:function(d){return !!q1(d,'div[style*="flex"]')}},
+{t:'Fiecare produs are un buton cu <code>onclick="adauga(preț)"</code>.',h:'<button onclick="adauga(15)">Adaugă</button>',f:function(d){var b=d.querySelectorAll('button[onclick*="adauga("]');return b.length>=2}},
+{t:'Există totalul: un element cu <code>id="t"</code>.',h:'Total: <span id="t">0</span> lei',f:function(d){return !!q1(d,'#t')}},
+{t:'Funcția <code>adauga(pret)</code> adună prețul și scrie în <code>t</code>.',h:'var t = 0;\nfunction adauga(pret){\n  t = t + pret;\n  document.getElementById("t").textContent = t;\n}',f:function(d,c){return /function\s+adauga\s*\(\s*\w+\s*\)/.test(c)&&/getElementById\(\s*["']t["']\s*\)\s*\.\s*(textContent|innerHTML)/.test(c)}}]});
+/* test */
+var Q=[["Ce face onclick?",["Colorează butonul","Rulează cod când apeși","Pune o poză"],1,"onclick = „la clic”. Pui în el ce să se întâmple."],["Unde scrii o regulă care schimbă fundalul întregii pagini?",["<style> body{ background:… } </style>","<br background>","<hr color>"],0,"Regula body{…} într-un bloc style schimbă toată pagina."],["Ce face linear-gradient?",["O trecere lină între culori","O linie de text","O umbră"],0,"Fundal care trece de la o culoare la alta."],["Ce rotunjește colțurile unui card?",["padding","border-radius","box-shadow"],1,"border-radius rotunjește. box-shadow face umbra."],["Ce face box-shadow?",["Adaugă o umbră","Schimbă textul","Ascunde poza"],0,"Umbra dă cardului efect de ridicare."],["Ce este o variabilă în JavaScript?",["O cutie cu o valoare","O poză","O culoare"],0,"var n = 0; ține minte numărul."],["Cum cauți un element după id?",["document.getElementById(\"n\")","document.find(n)","getid(n)"],0,"getElementById caută elementul cu id-ul dat."],["Ce face n = n + 1?",["Pune n la zero","Mărește n cu 1","Șterge n"],1,"Ia valoarea lui n, adaugă 1 și o pune la loc."],["Cu ce schimbi textul unui element din JavaScript?",["textContent","text-align","caption"],0,"element.textContent = valoare schimbă textul."]];
+var done=0,good=0,qb=$('quiz');
+Q.forEach(function(q,qi){var d=document.createElement('div');d.className='q';d.innerHTML='<p>'+(qi+1)+'. '+esc(q[0])+'</p>';var w=document.createElement('div');w.className='w';var ans=false,tr=0;
+ q[1].forEach(function(o,k){var b=document.createElement('button');b.className='o';b.textContent=o;b.onclick=function(){if(ans)return;if(k==q[2]){ans=true;b.classList.add('ok');if(!tr)good++;w.style.color='var(--ok)';w.textContent='✅ Corect! '+q[3];done++;fin()}else{tr++;b.classList.add('no');b.disabled=true;w.style.color='var(--bad)';w.textContent='❌ Mai încearcă!'}};d.appendChild(b)});d.appendChild(w);qb.appendChild(d)});
+function fin(){if(done<Q.length)return;var s=$('score');s.hidden=false;s.innerHTML=(good>=8?'🏆':good>=6?'🎉':'💪')+' Corect din prima: '+good+' din '+Q.length+(good>=8?'. Ești gata să-ți deschizi magazinul!':good>=6?'. Foarte bine! Mai recitește o dată.':'. Nu-i nimic! Recitește lecția și mai încearcă.');s.scrollIntoView({block:'center'})}
+addEventListener('scroll',function(){var h=document.documentElement;$('pg').style.width=Math.min(100,h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+</script>
+</body>
+</html>
