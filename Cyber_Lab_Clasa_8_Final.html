@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<title>Cyber Lab – Securitate cibernetică - Clasa a 8-a</title>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="Lecție interactivă de securitate cibernetică pentru clasa a 8-a. Teorie clară + simulatoare: PIN cracker, tester de parole, SHA-256, breșă de bază de date, phishing și social engineering." name="description"/>
+<style>
+:root {
+  box-sizing: border-box;
+  --bg: #f3f6f4;
+  --card: #fff;
+  --tx: #14201a;
+  --mut: #56655c;
+  --ac: #0a8f5b;
+  --ac2: #0b5ed7;
+  --bad: #c62828;
+  --code: #0c1610;
+  --ct: #8dffb8;
+  --bd: #d3ddd7;
+  --btx: #fff;
+  --warn-bg: rgba(198,40,40,.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #09100c;
+    --card: #111b15;
+    --tx: #e4f2ea;
+    --mut: #9bb0a3;
+    --ac: #3dff9a;
+    --ac2: #6aa8ff;
+    --bad: #ff6b6b;
+    --code: #040806;
+    --bd: #24372c;
+    --btx: #04140b;
+    --warn-bg: rgba(255,107,107,.12);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #09100c;
+  --card: #111b15;
+  --tx: #e4f2ea;
+  --mut: #9bb0a3;
+  --ac: #3dff9a;
+  --ac2: #6aa8ff;
+  --bad: #ff6b6b;
+  --code: #040806;
+  --bd: #24372c;
+  --btx: #04140b;
+  --warn-bg: rgba(255,107,107,.12);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--card);
+  border-bottom: 1px solid var(--bd);
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 10px 12px;
+  -webkit-overflow-scrolling: touch;
+}
+nav a {
+  white-space: nowrap;
+  color: var(--tx);
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+nav a:hover { background: var(--ac); color: var(--btx); }
+header {
+  background: var(--code);
+  color: var(--ct);
+  text-align: center;
+  padding: 48px 20px 40px;
+  font-family: ui-monospace, Consolas, monospace;
+}
+header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 6.5vw, 44px);
+  letter-spacing: -0.5px;
+}
+header p { margin: 0; color: #b9e8cc; font-size: 15px; }
+main { max-width: 920px; margin: 0 auto; padding: 16px 14px 40px; }
+section { margin: 36px 0; }
+h2 {
+  border-left: 5px solid var(--ac);
+  padding-left: 14px;
+  margin: 0 0 16px;
+  font-size: 1.45rem;
+}
+h3 { margin: 0 0 10px; font-size: 1.15rem; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.tw { overflow-x: auto; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+th, td {
+  border: 1px solid var(--bd);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--bd); font-weight: 600; }
+code, pre, .m {
+  font-family: ui-monospace, Consolas, monospace;
+}
+pre {
+  background: var(--code);
+  color: var(--ct);
+  padding: 14px;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.m { font-size: 13px; word-break: break-all; }
+.out {
+  background: var(--code);
+  color: var(--ct);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: 13px ui-monospace, Consolas, monospace;
+  word-break: break-all;
+  margin: 6px 0;
+  min-height: 38px;
+}
+button {
+  background: var(--ac);
+  color: var(--btx);
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 4px 4px 4px 0;
+  font-weight: 500;
+}
+button:hover { filter: brightness(1.08); }
+button.b2 { background: var(--ac2); color: #fff; }
+button.r { background: var(--bad); color: #fff; }
+button.on { outline: 3px solid var(--tx); }
+button.alt { background: var(--ac2); color: #fff; }
+input[type=text], select {
+  width: 100%;
+  padding: 11px;
+  border-radius: 8px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+  color: var(--tx);
+  font: 16px ui-monospace, monospace;
+  margin: 6px 0;
+}
+.pipe { display: grid; gap: 8px; }
+.pipe b { font-size: 13px; color: var(--ac2); }
+.ok { color: var(--ac); font-weight: 700; }
+.no { color: var(--bad); font-weight: 700; }
+.bar {
+  height: 14px;
+  background: var(--bd);
+  border-radius: 7px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--ac);
+  transition: width .3s;
+}
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid var(--bad);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 14px 0;
+}
+.good { border-left: 4px solid var(--ac); }
+.bad { border-left: 4px solid var(--bad); }
+.step { font-size: 16.5px; min-height: 80px; line-height: 1.55; }
+.tag {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #fff;
+  background: var(--ac2);
+  font-weight: 600;
+}
+.fb { font-weight: 600; margin-top: 10px; }
+.intro-q {
+  background: linear-gradient(135deg, rgba(10,143,91,.08), rgba(11,94,215,.08));
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 14px 0;
+  font-size: 15.5px;
+}
+footer {
+  text-align: center;
+  color: var(--mut);
+  padding: 32px 16px;
+  font-size: 13.5px;
+  border-top: 1px solid var(--bd);
+}
+.tip {
+  font-size: 14px;
+  color: var(--mut);
+  margin-top: 8px;
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="#intro">1. Intro</a>
+<a href="#amenintari">2. Amenințări</a>
+<a href="#protectie">3. Protecție</a>
+<a href="#hackeri">4. Hackeri</a>
+<a href="#lab">5. Cyber Lab</a>
+<a href="#calea">6. Călătoria parolei</a>
+<a href="#bresa">7. Breșa</a>
+<a href="#alte">8. Alte căi</a>
+<a href="#reuse">9. Parole refolosite</a>
+<a href="#web">10. Front / Back / BD</a>
+<a href="#unde">11. Unde se sparge</a>
+<a href="#unelte">12. Unelte</a>
+<a href="#scor">13. Scorul tău</a>
+<a href="#risc">14. Riscuri legale</a>
+<a href="#recap">15. Recap</a>
+<a href="#jocuri-finale">16. Jocuri și provocări</a>
+</nav>
+<header>
+<h1>&gt; CYBER_LAB<span style="animation:blink 1s steps(1) infinite">_</span></h1>
+<p>Cybersecurity - Cum ne protejăm în lumea digitală?<br/>Săptămâna Altfel - Clasa a 8-a</p>
+</header>
+<style>@keyframes blink{50%{opacity:0}}</style>
+<main>
+<!-- ========== 1. INTRO ========== -->
+<section id="intro">
+<h2>1. Ce este securitatea cibernetică?</h2>
+<div class="card">
+<p>Securitatea cibernetică înseamnă <b>toate metodele</b> prin care protejăm:</p>
+<ul>
+<li>telefoanele și calculatoarele</li>
+<li>conturile și parolele</li>
+<li>pozele, mesajele și documentele</li>
+<li>rețelele și datele personale</li>
+</ul>
+<div class="intro-q">
+<b>Întrebare de start (1 minut):</b><br/>
+      Dacă mâine cineva ar putea accesa telefonul tău fără permisiune, ce ar putea face?<br/>
+      Gândește-te la: mesaje, poze, conturi de jocuri, e-mail, bani, școală…
+    </div>
+<p class="tip">Tot ce urmează are un scop: să înțelegi cum gândește un atacator, ca să te poți apăra mai bine.</p>
+</div>
+</section>
+<!-- ========== 2. AMENINȚĂRI ========== -->
+<section id="amenintari">
+<h2>2. Viruși și alte amenințări</h2>
+<div class="card">
+<h3>Cum ajunge malware-ul pe calculatorul tău?</h3>
+<p>Înainte să vedem tipurile, e important să înțelegi <b>căile de infectare</b>. Aproape toate au nevoie de o greșeală a omului:</p>
+<div class="grid">
+<div class="card bad" style="margin:0">
+<b>1. Descărcări din surse nesigure</b><br/>
+        Jocuri „gratuite”, crack-uri, generatoare de chei, programe de pe site-uri necunoscute. Fișierul arată util, dar ascunde malware.
+      </div>
+<div class="card bad" style="margin:0">
+<b>2. Atașamente și link-uri</b><br/>
+        Email, SMS, Discord, WhatsApp: „Deschide factura”, „Vezi pozele”. Click pe link sau deschizi fișierul → infectare.
+      </div>
+<div class="card bad" style="margin:0">
+<b>3. Stick USB / card de memorie</b><br/>
+        Găsești un USB pe jos sau îl împrumuți. Uneori malware-ul pornește automat la conectare (Autorun).
+      </div>
+<div class="card bad" style="margin:0">
+<b>4. Site-uri și reclame false</b><br/>
+        Pop-up: „Calculatorul tău e infectat! Descarcă acum.” Sau site-uri care exploatează găuri vechi din browser.
+      </div>
+<div class="card bad" style="margin:0">
+<b>5. Programe vechi, neactualizate</b><br/>
+        Atacatorii profită de „găuri” cunoscute din Windows, Chrome, Adobe etc. Dacă nu actualizezi, ești expus.
+      </div>
+<div class="card bad" style="margin:0">
+<b>6. Extensii și aplicații false</b><br/>
+        Extensii de browser sau aplicații mobile care cer prea multe permisiuni și fură date în fundal.
+      </div>
+</div>
+<p class="tip" style="margin-top:12px"><b>Idee cheie:</b> malware-ul rareori „intră singur”. Aproape mereu cineva a dat click, a instalat sau a deschis ceva.</p>
+</div>
+<div class="card">
+<h3>Tipurile de malware – cum funcționează fiecare</h3>
+<div class="tw">
+<table>
+<tr><th>Tip</th><th>Cum funcționează (pe scurt)</th><th>Exemplu tipic</th></tr>
+<tr>
+<td><b>Virus</b></td>
+<td>Se lipește de un fișier legitim (document, program). Când deschizi fișierul, virusul rulează și încearcă să se copieze pe alte fișiere. Are nevoie de „gazdă”.</td>
+<td>Un document Word care, odată deschis, infectează și alte documente.</td>
+</tr>
+<tr>
+<td><b>Worm</b> (vierme)</td>
+<td>Se răspândește <b>singur</b> prin rețea, fără să deschizi ceva. Caută calculatoare vulnerabile și se copiază pe ele. Foarte rapid.</td>
+<td>Infectează mai multe calculatoare din rețeaua școlii într-o oră.</td>
+</tr>
+<tr>
+<td><b>Trojan</b> (cal troian)</td>
+<td>Se prezintă ca program util (joc, activator, „curățător”). Odată instalat, face în secret ce vrea atacatorul: fură parole, deschide o „ușă din spate”.</td>
+<td>Un „joc gratuit” care în fundal fură conturile de Discord sau Steam.</td>
+</tr>
+<tr>
+<td><b>Ransomware</b></td>
+<td>Criptează (încuie) fișierele tale cu o cheie pe care doar atacatorul o are. Îți arată un mesaj: „Plătește ca să le deblochezi”. Fără backup, recuperarea e grea.</td>
+<td>Pozele, temele și documentele dispar; pe ecran apare cererea de bani.</td>
+</tr>
+<tr>
+<td><b>Spyware</b></td>
+<td>Rulează ascuns și colectează informații: site-uri vizitate, date de login, poziție, capturi de ecran. Le trimite atacatorului.</td>
+<td>Cineva află ce cauți pe net și ce conturi ai.</td>
+</tr>
+<tr>
+<td><b>Keylogger</b></td>
+<td>Specializat pe taste. Înregistrează aproape tot ce tastezi (inclusiv parole și mesaje) și trimite log-ul atacatorului.</td>
+<td>Parola de e-mail sau de joc e capturată exact când o scrii.</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="card">
+<h3>De ce e greu de observat?</h3>
+<ul>
+<li>Multe rulează <b>în fundal</b> – nu vezi o fereastră mare cu „Ești infectat”.</li>
+<li>Pot consuma procesor/rețea → calculatorul devine mai lent, dar cauza nu e evidentă.</li>
+<li>Unele se ascund de antivirus (tehnici anti-detectare).</li>
+<li>Altele așteaptă zile/săptămâni înainte să acționeze (să nu legi instalarea de problemă).</li>
+</ul>
+</div>
+<div class="card bad">
+<b>Caz tipic:</b> Descarci un joc „gratuit” de pe un site necunoscut și îl instalezi. În fundal începe să colecteze date sau să deschidă o ușă pentru atacator.<br/><br/>
+<b>Unde a fost greșeala?</b>
+<ul style="margin:8px 0 0; padding-left:20px;">
+<li>Sursă necunoscută / neoficială</li>
+<li>Ai ignorat avertismentele Windows sau ale antivirusului</li>
+<li>Nu ai verificat recenziile, autorul și numărul de descărcări</li>
+</ul>
+</div>
+</section>
+<!-- ========== 3. PROTECȚIE ========== -->
+<section id="protectie">
+<h2>3. Cum ne protejăm? (bazele)</h2>
+<div class="grid">
+<div class="card good">🛡️ <b>Antivirus</b><br/>Paznicul care verifică programele și fișierele.</div>
+<div class="card good">🚪 <b>Firewall</b><br/>Poarta care filtrează ce intră și ce iese din calculator.</div>
+<div class="card good">🔑 <b>Parola</b><br/>Cheia. Trebuie să fie lungă, unică și diferită pe fiecare cont.</div>
+<div class="card good">💾 <b>Backup</b><br/>Copia de rezervă. Dacă pierzi datele, le poți recupera.</div>
+<div class="card good">📲 <b>2FA</b> (autentificare în 2 pași)<br/>A doua cheie (cod pe telefon). Chiar dacă îți află parola, nu intră ușor.</div>
+<div class="card good">🔄 <b>Actualizări</b><br/>Repară „găurile” de securitate pe care le-au descoperit atacatorii.</div>
+</div>
+<div class="card">
+<b>Regula de aur:</b> Cele mai multe atacuri reușesc pentru că omul face o greșeală mică (parolă slabă, click pe un link, USB găsit pe jos). Tehnologia ajută, dar obiceiurile tale contează cel mai mult.
+  </div>
+</section>
+<!-- ========== 4. HACKERI ========== -->
+<section id="hackeri">
+<h2>4. Hackeri: cine sunt și cum gândesc?</h2>
+<div class="card">
+<p><b>Hacking</b> = găsirea și exploatarea vulnerabilităților unui sistem.<br/>
+<b>Nu e mereu ilegal.</b> Testarea cu permisiune scrisă este o meserie reală și bine plătită.</p>
+</div>
+<div class="grid">
+<div class="card good">
+<span class="tag" style="background:var(--ac)">White Hat</span>
+<p>Testează securitatea <b>cu permisiune</b> și ajută la reparare. Meserie legală: pentester, bug bounty hunter.</p>
+</div>
+<div class="card bad">
+<span class="tag" style="background:var(--bad)">Black Hat</span>
+<p>Intră în sisteme <b>fără permisiune</b>, pentru bani, răzbunare sau distracție. Este infracțiune.</p>
+</div>
+<div class="card">
+<span class="tag" style="background:#777">Grey Hat</span>
+<p>Găsește vulnerabilități <b>fără autorizare</b>, uneori fără intenții rele. Tot ilegal fără acord.</p>
+</div>
+</div>
+<div class="card">
+<b>5 moduri prin care se află parolele:</b>
+<ol style="margin:10px 0 0; padding-left:20px;">
+<li><b>Brute Force</b> – încearcă toate combinațiile posibile</li>
+<li><b>Dictionary Attack</b> – încearcă parolele cele mai frecvente</li>
+<li><b>Phishing</b> – te păcălește să scrii parola pe o pagină falsă</li>
+<li><b>Credential Stuffing</b> – folosește parole furate de pe un site pe alte site-uri</li>
+<li><b>Social Engineering</b> – te păcălește pe tine (omul), nu calculatorul</li>
+</ol>
+</div>
+</section>
+<!-- ========== 5. CYBER LAB ========== -->
+<section id="lab">
+<h2>5. 🧪 Cyber Lab – gândește ca un hacker (în siguranță)</h2>
+<p>Toate simulările rulează <b>doar pe calculatorul tău</b>, pe date fictive. Nimic nu se salvează și nu se trimite nicăieri.</p>
+<!-- Lab 1 -->
+<div class="card">
+<h3>Lab 1 – PIN Cracker (Brute Force)</h3>
+<p>Un PIN de 4 cifre are 10.000 de variante. Un calculator le poate încerca pe toate în câteva secunde.</p>
+<div class="tw">
+<table>
+<tr><th>Cifre</th><th>1</th><th>2</th><th>3</th><th>4</th><th>6</th></tr>
+<tr><td>Variante</td><td>10</td><td>100</td><td>1.000</td><td>10.000</td><td>1.000.000</td></tr>
+</table>
+</div>
+<p>Formula: <code>10<sup>n</sup></code>. Fiecare cifră în plus înmulțește efortul cu 10.</p>
+<label for="pl">Alege PIN-ul fictiv (2–6 cifre, inclusiv zerouri la început):</label>
+<input autocomplete="off" id="pl" inputmode="numeric" maxlength="6" type="text" value="4728"/>
+<button id="pinstart" onclick="crackPin()">▶ Pornește simularea</button>
+<label><input id="pinlimit" type="checkbox"/> Simulează blocarea după 5 încercări</label>
+<div class="bar"><i id="pb"></i></div>
+<div class="out" id="po">Apasă pe buton…</div>
+<pre>// algoritmul brute force: încearcă tot, în ordine
+function bruteForce(secret, n) {
+  for (let i = 0; i &lt; 10**n; i++) {
+    const guess = String(i).padStart(n, "0"); // 0007, 0008...
+    if (guess === secret) return i + 1;       // număr de încercări
+  }
+}</pre>
+<div class="intro-q"><h3>Cum funcționează metoda?</h3><p>Brute force înseamnă că nu știm secretul, dar verificăm variante în ordine. Pentru 0007 sunt necesare 8 încercări, deoarece începem cu 0000. Într-un telefon real există limite și întârzieri.</p><h3>Codul explicat</h3><p>secret este PIN-ul ales; length află numărul de cifre; for repetă verificarea; String transformă numărul în text; padStart adaugă zerouri; === compară exact; return oprește căutarea. setTimeout permite actualizarea ecranului între grupuri de încercări.</p><p><b>Experiment:</b> Testează 0007, apoi 4728, apoi activează limita de 5 încercări.</p></div></div>
+<!-- Lab 2 -->
+<div class="card">
+<h3>Lab 2 – Cât de bună e parola? (+ Dictionary Attack)</h3>
+<p>Scrie o parolă <b>fictivă</b> (nu pe cea reală!).</p>
+<input autocomplete="off" id="pw" oninput="rate()" placeholder="ex: fotbal2026" type="text"/>
+<div class="bar"><i id="sb"></i></div>
+<div class="out" id="so">…</div>
+<p>Încearcă: <code>123456</code>, <code>qwerty</code>, <code>parola123</code>, <code>Mere-Zburatoare-Pe-Luna-77</code></p>
+<pre>const common = ["123456","password","qwerty","parola123","fotbal2026","nume123"];
+
+function dictionaryAttack(pass) {
+  const i = common.indexOf(pass.toLowerCase());
+  return i === -1 ? "nu e în listă" : "spartă la încercarea #" + (i+1);
+}
+// Estimare brute force: spațiul = alfabet ** lungime
+// 10 cifre + 26 litere mici + 26 majuscule + ~33 simboluri</pre>
+<p><b>Provocare:</b> din lista <code>maria2012, qwerty, T7#vLp9!zQ, 123456, fotbal2026, Pisica-Rosie-Bea-Lapte</code>, care ar fi încercate <b>prima dată</b> de un atacator? Verifică-le mai sus.</p>
+<div class="intro-q"><h3>Cum funcționează metoda?</h3><p>Un dicționar încearcă parole previzibile, nu toate combinațiile. O parolă absentă din lista mică nu este automat sigură.</p><h3>Codul explicat</h3><p>common este lista de exemple; indexOf caută poziția, iar -1 înseamnă absent. toLowerCase normalizează textul doar pentru această demonstrație; parolele reale sunt de regulă sensibile la majuscule. a ** p.length estimează spațiul pentru alegeri uniforme, nu puterea reală a unei parole umane.</p><p><b>Experiment:</b> Compară qwerty cu o frază lungă fictivă.</p></div></div>
+<!-- Lab 3 -->
+<div class="card">
+<h3>Lab 3 – Hash Generator (SHA-256)</h3>
+<p>Site-urile corecte <b>nu păstrează parola în clar</b>. Păstrează un <b>hash</b> (o amprentă digitală). La login se compară amprenta parolei introduse cu cea salvată.</p>
+<input id="ht" oninput="hashIt()" type="text" value="parola123"/>
+<div class="out" id="h1"></div>
+<p>Același text cu <b>o singură literă schimbată</b> (parola123 → parola124):</p>
+<div class="out" id="h2"></div>
+<label><input id="salt" onchange="hashIt()" type="checkbox"/> Adaugă „salt” (text aleator unic per utilizator)</label>
+<div class="out" id="h3" style="display:none"></div>
+<p>Observă 3 lucruri importante:</p>
+<ul>
+<li>Același text → același hash, mereu.</li>
+<li>O schimbare mică → hash complet diferit.</li>
+<li>Nu poți „întoarce” hash-ul la textul original. Atacatorii <b>ghicesc și compară</b>.</li>
+</ul>
+<p class="tip">De aceea se folosesc <b>salt</b> + algoritmi lenți (bcrypt, Argon2), nu SHA-256 simplu. SHA-256 e foarte rapid – perfect pentru demonstrație, dar prea rapid pentru parole reale.</p>
+<pre>async function sha256(text) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b =&gt; b.toString(16).padStart(2,"0")).join("");
+}</pre>
+<div class="intro-q"><h3>Cum funcționează metoda?</h3><p>Hash-ul este o amprentă, nu criptare reversibilă. O ghicire se verifică prin calcularea aceleiași amprente. Salt-ul este public și diferit pentru fiecare cont.</p><h3>Codul explicat</h3><p>async și await așteaptă calculul; TextEncoder transformă textul în octeți; digest calculează SHA-256; map și join transformă rezultatul în 64 de caractere hexazecimale.</p><p><b>Experiment:</b> Schimbă ultima cifră și activează salt-ul.</p></div></div>
+<!-- Lab 4 -->
+<div class="card">
+<h3>Lab 4 – Phishing: real sau fals?</h3>
+<div id="ph"></div>
+<div class="intro-q"><h3>Cum funcționează metoda?</h3><p>Phishing-ul încearcă să obțină date prin înșelăciune, nu prin calcularea parolei. Verifică domeniul și folosește aplicația oficială.</p><h3>Codul explicat</h3><p>quiz primește întrebări, opțiuni și indicele răspunsului corect. La click, compară indicele ales cu q.a, actualizează scorul și afișează explicația. Nu colectează parole.</p><p><b>Experiment:</b> Identifică semnele de alarmă înainte de a răspunde.</p></div></div>
+<!-- Lab 5 -->
+<div class="card">
+<h3>Lab 5 – Social Engineering</h3>
+<div id="se"></div>
+<p style="margin-top:14px"><b>Concluzie:</b> cea mai vulnerabilă componentă a unui sistem nu e calculatorul, ci <b>omul</b>.</p>
+<div class="intro-q"><h3>Cum funcționează metoda?</h3><p>Ingineria socială exploatează încrederea, autoritatea sau urgența. Verifică solicitarea pe un canal independent.</p><h3>Codul explicat</h3><p>Aceeași funcție quiz afișează situațiile fictive. i este întrebarea curentă, sc este scorul; show afișează următoarea întrebare.</p><p><b>Experiment:</b> Explică de ce nu trebuie comunicat un cod SMS.</p></div></div>
+</section>
+<!-- ========== 6. CĂLĂTORIA PAROLEI ========== -->
+<section id="calea">
+<h2>6. Călătoria unei parole (pas cu pas)</h2>
+<div class="card">
+<p>Scrie o parolă fictivă și urmărește-o prin sistem:</p>
+<input autocomplete="off" id="pp" oninput="pipe()" type="text" value="parola123"/>
+<div class="pipe">
+<b>① FRONTEND – ce tastezi în browser</b>
+<div class="out" id="p1"></div>
+<b>② TRANSPORT – HTTPS criptează cererea pe drum</b>
+<div class="out" style="color:var(--mut)">Fără HTTPS, oricine din Wi-Fi-ul public o poate citi.</div>
+<b>③ BACKEND – generează un „salt” aleator, unic pentru acest cont</b>
+<div class="out" id="p3"></div>
+<b>④ BACKEND – calculează hash(salt + parolă). Parola în clar se șterge din memorie</b>
+<div class="out" id="p4"></div>
+<b>⑤ BAZA DE DATE – salvează doar asta (parola ta nu există nicăieri în clar)</b>
+<div class="out" id="p5"></div>
+</div>
+<p><b>⑥ La login:</b> backend-ul ia salt-ul tău din baza de date, repetă calculul cu ce ai scris acum și compară hash-urile.</p>
+<input autocomplete="off" id="pt" oninput="chk()" placeholder="parola de test" type="text"/>
+<div class="out" id="pc"></div>
+<p class="tip">În realitate se folosesc algoritmi lenți și specializați (bcrypt, Argon2), nu un SHA-256 simplu. Aici îl folosim doar ca să vezi ideea.</p>
+</div>
+<div class="card"><h3>Codul explicat</h3><p>pipe citește parola fictivă, calculează sha(S + p) și afișează hash-ul. chk recalculează amprenta pentru textul de test și compară cu H. Totul este în browser: nu există server, HTTPS sau bază de date reală în acest demo.</p></div></section>
+<!-- ========== 7. BREȘA ========== -->
+<section id="bresa">
+<h2>7. 💥 Breșa: baza de date a școlii a fost furată</h2>
+<div class="card">
+<p>Site-ul fictiv „ScoalaNet” are 8 conturi. Alege <b>cum își salvează parolele</b>, apoi lasă atacatorul să lucreze (cu o listă de 20 de parole comune).</p>
+<button class="b2" id="ma" onclick="mode='a';build()">A. Parole în clar</button>
+<button class="b2" id="mb" onclick="mode='b';build()">B. Hash simplu (fără salt)</button>
+<button class="b2" id="mc" onclick="mode='c';build()">C. Salt + hash repetat (demo)</button>
+<div class="tw" style="margin-top:12px">
+<table>
+<thead><tr><th>Utilizator</th><th>Salt</th><th>Ce a furat atacatorul din BD</th><th>Rezultat</th></tr></thead>
+<tbody id="dbt"></tbody>
+</table>
+</div>
+<button class="r" onclick="attack()">☠️ Lansează atacul cu dicționar</button>
+<div class="out" id="asum">Alege un mod și lansează atacul.</div>
+<div class="card" id="aexp"></div>
+<pre>// ce face atacatorul (offline, pe calculatorul lui, fără să ne anunțe)
+for (const user of leakedDb)
+  for (const word of wordlist)                 // lista de parole frecvente
+    if (hash(user.salt + word) === user.hash)  // același calcul ca serverul
+      console.log(user.name, "=&gt;", word);</pre>
+</div>
+<div class="card"><h3>Codul explicat</h3><p>build construiește cele opt conturi fictive. attack compară rezultatele pentru lista fixă WL; n numără calculele, c numără potrivirile. slow repetă SHA-256 de 150 de ori doar pentru a ilustra costul; nu este o metodă recomandată de stocare. În practică se folosește Argon2id sau alt algoritm dedicat.</p></div></section>
+<!-- ========== 8. ALTE CĂI ========== -->
+<section id="alte">
+<h2>8. Cum intră cineva în contul tău fără să-ți spargă parola?</h2>
+<div class="card">
+<button class="b2" onclick="story('ph')">🎣 Link de phishing</button>
+<button class="b2" onclick="story('se')">🍪 Sesiunea (cookie) furată</button>
+<button class="b2" onclick="story('rs')">📧 Resetarea parolei</button>
+<div class="out step" id="st">Alege o poveste.</div>
+<div>
+<button onclick="mv(-1)">← Înapoi</button>
+<button onclick="mv(1)">Următorul →</button>
+<span class="m" id="sn"></span>
+</div>
+</div>
+<div class="card bad">
+<b>De ce 2FA nu e magie:</b> un phishing „în timp real” îți cere și codul pe pagina falsă și îl trimite imediat la site-ul real. Cele mai bune apărări sunt <b>verificarea adresei</b> și <b>passkeys</b> (cheile de acces nu funcționează pe un domeniu fals).
+  </div>
+<div class="card"><h3>Codul explicat</h3><p>ST conține poveștile fictive; story selectează una, mv schimbă pasul, rn afișează textul. Nu sunt executate atacuri.</p></div></section>
+<!-- ========== 9. REUSE ========== -->
+<section id="reuse">
+<h2>9. Aceeași parolă peste tot (credential stuffing)</h2>
+<div class="card">
+<p>Rareș are conturi pe 3 site-uri. Un singur site (un forum vechi, prost protejat) este spart.</p>
+<label style="display:block;margin:8px 0"><input checked="" id="same" onchange="stuff()" type="checkbox"/> Rareș folosește <b>aceeași parolă</b> peste tot</label>
+<label style="display:block;margin:8px 0"><input id="twofa" onchange="stuff()" type="checkbox"/> Are <b>2FA</b> activat pe e-mail și pe joc</label>
+<div class="grid" id="sg"></div>
+</div>
+<div class="card"><h3>Codul explicat</h3><p>stuff citește cele două căsuțe și folosește if/else pentru a decide rezultatul fiecărui cont fictiv. Nu se conectează la niciun serviciu.</p></div></section>
+<!-- ========== 10. FRONT / BACK / BD ========== -->
+<section id="web">
+<h2>10. Frontend, Backend, Bază de date – unde se atacă?</h2>
+<div class="grid">
+<div class="card">
+<b>🎨 Frontend</b><br/>
+      Ce vede utilizatorul: butoane, formulare. HTML, CSS, JavaScript.<br/>
+      Rulează în <b>browserul tău</b>, deci poate fi modificat de oricine.
+    </div>
+<div class="card">
+<b>⚙️ Backend</b><br/>
+      Procesează cererile: verifică utilizatorul și parola, controlează accesul.<br/>
+      Python, PHP, Java, Node.js, C#.
+    </div>
+<div class="card">
+<b>🗄️ Baza de date</b><br/>
+      Păstrează utilizatorii, e-mailurile, hash-urile parolelor.<br/>
+      MySQL, PostgreSQL, SQLite.
+    </div>
+</div>
+<pre>Utilizator → FRONTEND (formular) → cerere HTTPS → BACKEND (verifică) → BAZĂ DE DATE (hash-ul salvat) → acces permis / respins</pre>
+<div class="tw">
+<table>
+<tr><th>Componentă</th><th>Ce poate merge prost</th><th>Apărare</th></tr>
+<tr>
+<td>Frontend</td>
+<td>Verificările din browser pot fi ocolite; XSS (cod străin rulat în pagină).</td>
+<td>Nu te baza pe JS pentru securitate; verifică totul pe server; curăță textul afișat.</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td>Verificare slabă, fără limită de încercări, interogări SQL construite prost (SQL Injection).</td>
+<td>Limitare încercări, 2FA, interogări parametrizate.</td>
+</tr>
+<tr>
+<td>Baza de date</td>
+<td>Parole în clar sau hash-uri slabe, dacă se scurg datele.</td>
+<td>Hash + salt (bcrypt/Argon2), acces restrâns, criptare, backup.</td>
+</tr>
+</table>
+</div>
+<h3 style="margin-top:24px">SQL Injection – de ce contează cum scrii codul</h3>
+<p>Dacă backend-ul lipește textul utilizatorului direct în interogare, datele pot fi interpretate ca <b>instrucțiuni</b>.</p>
+<div class="grid">
+<div>
+<b style="color:var(--bad)">❌ Vulnerabil</b>
+<pre>// textul utilizatorului intră direct în SQL
+const q = "SELECT * FROM users WHERE name='" + name
+        + "' AND pass='" + pass + "'";
+// un text ales special poate schimba
+// logica interogării și ocoli parola</pre>
+</div>
+<div>
+<b style="color:var(--ac)">✅ Sigur</b>
+<pre>// interogare parametrizată: datele rămân date
+db.get("SELECT hash FROM users WHERE name = ?", [name],
+  async (err, row) =&gt; {
+    const ok = row &amp;&amp; await bcrypt.compare(pass, row.hash);
+    res.send(ok ? "Acces permis" : "Date incorecte");
+  });</pre>
+</div>
+</div>
+<p class="tip">O pagină HTML simplă nu are nevoie de backend sau bază de date. Ele devin necesare când vrem <b>conturi, autentificare și salvarea datelor</b>.</p>
+<div class="card"><h3>Codul explicat</h3><p>În exemplul vulnerabil, concatenarea amestecă datele cu instrucțiunile SQL. În exemplul defensiv, ? este un parametru separat; bcrypt.compare verifică parola față de hash. Exemplul este ilustrativ, nu un server complet.</p></div></section>
+<!-- ========== 11. UNDE SE SPARGE ========== -->
+<section id="unde">
+<h2>11. Cine răspunde și unde se sparge?</h2>
+<div class="tw">
+<table>
+<tr><th>Locul</th><th>Cum se atacă</th><th>Apărare</th></tr>
+<tr>
+<td>👤 Omul</td>
+<td>Phishing, social engineering, parole slabe sau refolosite</td>
+<td>Educație, parole unice, manager de parole, 2FA</td>
+</tr>
+<tr>
+<td>🎨 Frontend</td>
+<td>Pagini false care îl imită, cod injectat (XSS) pentru furt de sesiune</td>
+<td>Curățarea textelor afișate, cookie-uri HttpOnly, verifici adresa</td>
+</tr>
+<tr>
+<td>⚙️ Backend</td>
+<td>Încercări nelimitate de login, SQL Injection, sesiuni slabe</td>
+<td>Limită de încercări, interogări parametrizate, sesiuni care expiră</td>
+</tr>
+<tr>
+<td>🗄️ Baza de date</td>
+<td>Furt prin vulnerabilități sau acces greșit; parole în clar sau hash slab = dezastru</td>
+<td>Salt + bcrypt/Argon2, acces minim, criptare, monitorizare</td>
+</tr>
+<tr>
+<td>📡 Rețea</td>
+<td>Interceptare pe Wi-Fi public dacă lipsește HTTPS</td>
+<td>HTTPS, VPN de încredere</td>
+</tr>
+</table>
+</div>
+</section>
+<!-- ========== 12. UNELTE ========== -->
+<section id="unelte">
+<h2>12. Programe folosite în securitate (principiu, nu rețetă)</h2>
+<div class="tw">
+<table>
+<tr><th>Program</th><th>Cum funcționează (pe scurt)</th><th>Apărare</th></tr>
+<tr>
+<td><b><a href="https://www.openwall.com/john/" rel="noopener noreferrer" target="_blank">John the Ripper</a></b></td>
+<td>Primește un fișier de hash-uri (obținut legal, la audit), calculează hash-uri pentru milioane de ghiciri și le compară.</td>
+<td>Parole lungi, salt, algoritm lent.</td>
+</tr>
+<tr>
+<td><b><a href="https://hashcat.net/hashcat/" rel="noopener noreferrer" target="_blank">Hashcat</a></b></td>
+<td>Aceeași idee, dar folosește placa video (GPU), care calculează miliarde de hash-uri pe secundă.</td>
+<td>Parole lungi; hash-uri lente (bcrypt/Argon2).</td>
+</tr>
+<tr>
+<td><b><a href="https://github.com/vanhauser-thc/thc-hydra" rel="noopener noreferrer" target="_blank">Hydra</a></b></td>
+<td>Testează automat nume și parole pe un serviciu de rețea. Are nevoie de un server care răspunde la încercări.</td>
+<td>Blocare după N încercări, CAPTCHA, 2FA.</td>
+</tr>
+<tr>
+<td><b><a href="https://www.wireshark.org/" rel="noopener noreferrer" target="_blank">Wireshark</a></b></td>
+<td>Analizează traficul de rețea. Folosit la depanare și analiză.</td>
+<td>HTTPS/TLS: traficul e criptat.</td>
+</tr>
+<tr>
+<td><b><a href="https://portswigger.net/burp" rel="noopener noreferrer" target="_blank">Burp Suite</a></b></td>
+<td>Stă între browser și site și arată cererile, pentru testarea aplicațiilor web.</td>
+<td>Validare pe server, testare regulată.</td>
+</tr>
+</table>
+</div>
+<div class="card good">
+<b>Ideea de reținut:</b> un atac funcționează când parola e <b>scurtă/previzibilă</b> sau hash-ul e <b>rapid de calculat</b>. Toate aceste unelte devin aproape inutile contra unei parole lungi, unice, cu 2FA.
+  </div>
+<div class="card"><h3>Provocare suplimentară: CTF</h3><p>Învață în laboratoare autorizate: <a href="https://picoctf.org/">picoCTF</a> și <a href="https://portswigger.net/web-security">Web Security Academy</a>. Nu testa conturi reale.</p></div></section>
+<!-- ========== 13. SCOR ========== -->
+<section id="scor">
+<h2>13. Cât de greu de „spart” ești tu?</h2>
+<div class="card" id="ck"></div>
+<div class="bar"><i id="kb"></i></div>
+<div class="out" id="ks"></div>
+<div class="card"><h3>Codul explicat</h3><p>sc numără căsuțele bifate cu filter și calculează procentul. Scorul este un indicator educativ, nu o măsurătoare reală a riscului.</p></div></section>
+<!-- ========== 14. RISCURI ========== -->
+<section id="risc">
+<h2>14. Ce riscăm dacă spargem parola cuiva?</h2>
+<div class="warn">
+<b>⚠️ Răspuns scurt: riscăm o infracțiune, chiar dacă „era doar o glumă”.</b>
+</div>
+<div class="card">
+<ul>
+<li><b>Legea penală (România):</b> accesul ilegal la un sistem informatic (Codul Penal, art. 360) este infracțiune. Pedepsele cresc dacă se obțin date sau dacă se încalcă măsuri de securitate. La fel pentru transferul de date, alterarea lor sau frauda informatică. Ordin de mărime: de la amendă până la ani de închisoare.</li>
+<li><b>Vârsta:</b> de la 14 ani poți răspunde penal dacă ai discernământ. „Sunt minor” nu înseamnă „nu se întâmplă nimic”.</li>
+<li><b>La școală:</b> sancțiuni disciplinare, scăderea notei la purtare, chemarea părinților.</li>
+<li><b>Consecințe pentru victimă:</b> poze și mesaje expuse, bani pierduți, cont furat, rușine, stres. Persoane reale suferă.</li>
+<li><b>Urme:</b> nu ești anonim. Există adrese IP, jurnale de acces și dispozitive identificabile.</li>
+<li><b>Viitorul tău:</b> un cazier sau o reputație ruinată te pot opri de la o carieră în IT.</li>
+</ul>
+<p><i>Informare generală, nu consultanță juridică.</i></p>
+</div>
+<div class="card good">
+<b>Varianta legală și plătită:</b> programe de <b>bug bounty</b> (companii plătesc pe cine raportează vulnerabilități), competiții <b>CTF</b>, laboratoare de test proprii și o carieră de <b>pentester</b> sau analist de securitate.<br/><br/>
+<b>Regula de aur:</b> <b>permisiune scrisă înainte de orice test</b>.
+  </div>
+</section>
+<!-- ========== 15. RECAP ========== -->
+<section id="recap">
+<h2>15. Recapitulare – ce să ții minte</h2>
+<div class="card">
+<ol style="padding-left:20px; margin:0;">
+<li>Parolă <b>lungă</b> (minim 12 caractere) și <b>unică</b> pe fiecare cont</li>
+<li>Activează <b>2FA</b> oriunde e posibil (mai ales pe e-mail)</li>
+<li>Nu da click pe link-uri suspecte – verifică domeniul</li>
+<li>Nu spune parola nimănui, niciodată</li>
+<li>Actualizează programele și fă backup</li>
+<li>Hacking doar <b>etic</b> și cu permisiune scrisă</li>
+</ol>
+</div>
+<div class="card good" style="text-align:center; font-size:17px;">
+<b>Cel mai bun scut ești tu.</b><br/>
+    Înțelege cum gândește atacatorul → devii mult mai greu de păcălit.
+  </div>
+</section>
+<section id="jocuri-finale">
+<h2>16. Jocuri și provocări practice – testează la final!</h2>
+<p>Explorează aceste platforme de securitate cibernetică în medii autorizate, folosind numai date fictive.</p>
+<p><a href="https://ctf.terminal43.ro/challenges/snow-globe-signal" target="_blank" rel="noopener noreferrer">Terminal43 CTF – Snow Globe Signal</a> – rezolvă provocarea și descoperă mesajul ascuns.</p>
+<p><a href="https://cyberplay.games/ro?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">CyberPlay – jocuri de securitate cibernetică în română</a> – testează-ți cunoștințele prin jocuri interactive.</p>
+</section>
+</main>
+<footer>
+  Cyber Lab - material educațional - toate demonstrațiile folosesc date fictive și rulează local în browser<br/>
+  Clasa a 8-a - Săptămâna Altfel
+</footer>
+<script>
+const $ = id => document.getElementById(id);
+
+/* ===== Lab 1: PIN Cracker ===== */
+function crackPin() {
+  const secret = $("pl").value;
+  if (!/^\d{2,6}$/.test(secret)) { $("po").textContent = "Introdu 2–6 cifre."; return; }
+  const n = secret.length, max = 10 ** n;
+  const limit = $("pinlimit").checked ? 5 : max;
+  $("pinstart").disabled = true;
+  $("pb").style.width = "0%";
+  let i = 0;
+  const t0 = performance.now();
+  (function step() {
+    const end = Math.min(i + Math.max(1, Math.ceil(max / 100)), limit);
+    let found = false;
+    for (; i < end; i++) {
+      if (String(i).padStart(n, "0") === secret) {
+        found = true;
+        i++;
+        break;
+      }
+    }
+    $("pb").style.width = (i / max * 100) + "%";
+    if (found) {
+      $("pinstart").disabled = false;
+      $("po").textContent = `PIN găsit: ${secret} - încercări: ${i.toLocaleString("ro")} din ${max.toLocaleString("ro")} - ${((performance.now() - t0) / 1000).toFixed(2)} s`;
+      return;
+    }
+    if (i >= limit) { $("pinstart").disabled = false; $("po").textContent = `Simulare oprită după ${i} încercări. PIN negăsit.`; return; }
+    $("po").textContent = `Se încearcă… ${String(i).padStart(n, "0")} (${i.toLocaleString("ro")} încercări)`;
+    setTimeout(step, 15);
+  })();
+}
+
+/* ===== Lab 2: Password strength ===== */
+const common = ["123456","password","qwerty","parola123","fotbal2026","nume123","12345678","abc123","iloveyou","maria2012"];
+function fmt(s) {
+  if (s < 1) return "mai puțin de o secundă";
+  const u = [[31557600,"ani"],[86400,"zile"],[3600,"ore"],[60,"minute"],[1,"secunde"]];
+  for (const [x, n] of u) if (s >= x) {
+    const v = s / x;
+    return (v > 1e6 ? v.toExponential(1) : Math.round(v).toLocaleString("ro")) + " " + n;
+  }
+}
+function rate() {
+  const p = $("pw").value;
+  if (!p) { $("so").textContent = "…"; $("sb").style.width = "0"; return; }
+  const d = common.indexOf(p.toLowerCase());
+  let a = 0;
+  if (/[0-9]/.test(p)) a += 10;
+  if (/[a-z]/.test(p)) a += 26;
+  if (/[A-Z]/.test(p)) a += 26;
+  if (/[^0-9a-zA-Z]/.test(p)) a += 33;
+  const s = a ** p.length / 1e10;
+  let msg = "";
+  if (d > -1) {
+    msg = `🚨 Dictionary Attack: spartă la încercarea #${d + 1}, în mai puțin de o secundă.`;
+    $("sb").style.width = "5%";
+    $("sb").style.background = "var(--bad)";
+  } else {
+    const pct = Math.min(100, Math.log10(Math.max(s, 1)) * 8 + 5);
+    $("sb").style.width = pct + "%";
+    $("sb").style.background = pct < 35 ? "var(--bad)" : pct < 65 ? "#e0a800" : "var(--ac)";
+    msg = `Alfabet: ${a} simboluri - lungime: ${p.length}\nCombinații: ${a ** p.length > 1e21 ? (a ** p.length).toExponential(1) : (a ** p.length).toLocaleString("ro")}\nTimp maxim teoretic (ipoteză: 10 mld/s, offline, nu login real): ${fmt(s)}`;
+    const tips = [];
+    if (p.length < 12) tips.push("fă-o de minim 12 caractere");
+    if (!/[A-Z]/.test(p)) tips.push("adaugă majuscule");
+    if (!/[0-9]/.test(p)) tips.push("adaugă cifre");
+    if (!/[^0-9a-zA-Z]/.test(p)) tips.push("adaugă simboluri");
+    if (tips.length) msg += "\nSfat: " + tips.join(", ");
+  }
+  $("so").innerText = msg;
+}
+
+/* ===== Lab 3: Hash ===== */
+async function sha(t) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+let hsalt = "";
+async function hashIt() {
+  const t = $("ht").value;
+  $("h1").textContent = await sha(t);
+  const t2 = t ? t.slice(0, -1) + String.fromCharCode(t.charCodeAt(t.length - 1) + 1) : "";
+  $("h2").textContent = await sha(t2);
+  const on = $("salt").checked;
+  $("h3").style.display = on ? "block" : "none";
+  if (on) {
+    if (!hsalt) hsalt = Math.random().toString(36).slice(2, 10);
+    $("h3").textContent = "salt=" + hsalt + " → " + await sha(hsalt + t);
+  }
+}
+
+/* ===== Quizzes ===== */
+function quiz(el, items) {
+  let i = 0, sc = 0;
+  function show() {
+    if (i >= items.length) {
+      el.innerHTML = `<b>Scor: ${sc}/${items.length}</b> <button class="alt" onclick="this.parentNode.dispatchEvent(new Event('r'))">Reîncepe</button>`;
+      return;
+    }
+    const q = items[i];
+    el.innerHTML = `<p><b>${i + 1}/${items.length}</b> ${q.q}</p>` +
+      q.o.map((o, k) => `<button class="alt" data-k="${k}">${o}</button>`).join("") +
+      `<div class="fb" id="f${el.id}"></div>`;
+    el.querySelectorAll("button").forEach(b => b.onclick = () => {
+      const ok = +b.dataset.k === q.a;
+      if (ok) sc++;
+      el.querySelectorAll("button").forEach(x => x.disabled = true);
+      el.querySelector(".fb").innerHTML = (ok ? "✅ Corect. " : "❌ Nu chiar. ") + q.w +
+        ` <button onclick="void 0" id="nx${el.id}">Următorul →</button>`;
+      el.querySelector(".fb button").onclick = () => { i++; show(); };
+    });
+  }
+  el.addEventListener("r", () => { i = 0; sc = 0; show(); });
+  show();
+}
+
+quiz($("ph"), [
+  { q: "Ai primit un SMS: „Coletul tău e blocat, confirmă aici: <code>https://curier-colet.info-plata.ru</code>”. Este:", o: ["Legitim", "Phishing"], a: 1, w: "Domeniul real e „info-plata.ru”, iar „curier-colet” e doar un prefix. Citește adresa de la dreapta la stânga, până la prima bară." },
+  { q: "Pagina de login arată perfect, dar adresa e <code>https://accounts.go0gle.com</code>. Este:", o: ["Legitim", "Phishing"], a: 1, w: "Un zero în loc de „o”. Imitările folosesc litere asemănătoare. Un aspect identic nu dovedește nimic." },
+  { q: "Adresa din bară e <code>https://accounts.google.com</code>, ai ajuns acolo scriind-o tu. Este:", o: ["Legitim", "Phishing"], a: 0, w: "Domeniul e corect și ai scris adresa singur. Cel mai sigur: deschide site-ul direct, nu din link-uri primite." },
+  { q: "Mesaj: „Contul tău expiră în 10 minute! Trimite parola!” Ce semn de alarmă e cel mai clar?", o: ["Urgența și cererea parolei", "Faptul că e scris în română"], a: 0, w: "Presiunea timpului și cererea de date secrete sunt semnele clasice. Nicio firmă serioasă nu cere parola prin mesaj." }
+]);
+
+quiz($("se"), [
+  { q: "„Bună! Sunt de la departamentul tehnic al școlii. Avem o problemă cu contul tău. Spune-mi parola ca să rezolv!” Ce faci?", o: ["Îi dau parola, e de la școală", "Nu o dau; întreb un profesor sau administratorul, pe canale cunoscute", "Îi dau doar jumătate din parolă"], a: 1, w: "Parola nu se dă nimănui, niciodată; nici adminii reali nu o cer. Verifici identitatea pe un canal pe care îl cunoști tu." },
+  { q: "Un „prieten” de pe un joc online îți cere codul primit prin SMS, „ca să te ajute la un cadou”. Ce e codul?", o: ["O formalitate", "A doua cheie a contului tău (2FA)", "Un cod de reducere"], a: 1, w: "Codul SMS e exact ce protejează contul. Cine îl cere încearcă să intre în contul tău." },
+  { q: "Găsești o unitate USB pe jos, în curtea școlii. Ce faci?", o: ["O conectez, poate-i găsesc stăpânul", "O dau unui profesor sau la secretariat", "O conectez doar acasă"], a: 1, w: "Un USB poate conține malware care pornește la conectare. Nu-l conecta nicăieri." }
+]);
+
+/* ===== Password journey ===== */
+const rs = () => Math.random().toString(36).slice(2, 8);
+let S = rs(), H = "";
+async function pipe() {
+  const p = $("pp").value;
+  $("p1").textContent = p ? "•".repeat(p.length) + "  (malware sau keylogger l-ar putea vedea aici)" : "…";
+  $("p3").textContent = "salt = " + S;
+  H = await sha(S + p);
+  $("p4").textContent = H;
+  $("p5").textContent = "id=7 | user=elev | salt=" + S + " | hash=" + H.slice(0, 28) + "…";
+  chk();
+}
+async function chk() {
+  const t = $("pt").value;
+  if (!t) { $("pc").textContent = "…"; return; }
+  const h = await sha(S + t);
+  $("pc").innerHTML = h === H
+    ? '<span class="ok">hash identic → ACCES PERMIS</span>'
+    : '<span class="no">hash diferit → acces respins</span>';
+}
+
+/* ===== Breach simulation ===== */
+const U = [
+  ["ana", "123456"], ["ion", "parola123"], ["maria", "qwerty"],
+  ["andrei", "fotbal2026"], ["elena", "Pisica-Rosie-Bea-Lapte"],
+  ["vlad", "123456"], ["ioana", "T7#vLp9!zQ"], ["mihai", "password"]
+];
+const WL = ["123456","password","qwerty","parola123","fotbal2026","abc123","iloveyou","12345678","111111","parola","romania","steaua","dinamo","test123","admin","letmein","football","master","nume123","maria123"];
+const IT = 150;
+let mode = "b", DB = [];
+async function slow(s) {
+  let h = s;
+  for (let i = 0; i < IT; i++) h = await sha(h);
+  return h;
+}
+async function build() {
+  ["a", "b", "c"].forEach(m => $("m" + m).classList.toggle("on", m === mode));
+  DB = [];
+  for (const [u, p] of U) {
+    const s = mode === "c" ? rs() : "";
+    DB.push({
+      u, p, s,
+      v: mode === "a" ? p : mode === "b" ? await sha(p) : await slow(s + p),
+      r: "?"
+    });
+  }
+  draw();
+  $("asum").textContent = "Atacatorul are baza de date. Lansează atacul.";
+  $("aexp").innerHTML = ({
+    a: "Mod A: nu e nevoie de niciun atac. Fiecare parolă se citește direct. <b>Cel mai grav scenariu.</b>",
+    b: "Mod B: observă că <b>ana</b> și <b>vlad</b> au același hash, deci aceeași parolă. Atacatorul calculează hash-urile listei <b>o singură dată</b> și le compară cu toți.",
+    c: "Mod C: fiecare cont are salt-ul lui, deci hash-uri diferite chiar la parole identice. Atacatorul trebuie să refacă calculul <b>pentru fiecare utilizator</b>, iar fiecare calcul e lent."
+  })[mode];
+}
+function draw() {
+  $("dbt").innerHTML = DB.map(d =>
+    `<tr><td>${d.u}</td><td class="m">${d.s || "—"}</td><td class="m">${mode === "a" ? d.v : d.v.slice(0, 20) + "…"}</td><td>${d.r}</td></tr>`
+  ).join("");
+}
+async function attack() {
+  if (!DB.length) await build();
+  const t0 = performance.now();
+  let n = 0, c = 0;
+  if (mode === "a") {
+    DB.forEach(d => { d.r = '<span class="no">💥 ' + d.p + "</span>"; c++; });
+  } else if (mode === "b") {
+    const m = {};
+    for (const w of WL) { m[await sha(w)] = w; n++; }
+    DB.forEach(d => {
+      const w = m[d.v];
+      d.r = w ? '<span class="no">💥 ' + w + "</span>" : '<span class="ok">✅ negăsită în lista testată</span>';
+      if (w) c++;
+    });
+  } else {
+    $("asum").textContent = "Se calculează… (e lent, exact asta e ideea)";
+    for (const d of DB) {
+      let f = null;
+      for (const w of WL) {
+        n++;
+        if (await slow(d.s + w) === d.v) { f = w; break; }
+      }
+      d.r = f ? '<span class="no">💥 ' + f + "</span>" : '<span class="ok">✅ negăsită în lista testată</span>';
+      if (f) c++;
+    }
+  }
+  draw();
+  const ms = Math.round(performance.now() - t0);
+  $("asum").textContent = `Sparte: ${c}/8 - hash-uri calculate: ${mode === "a" ? 0 : n * (mode === "c" ? IT : 1)} - timp: ${ms} ms`;
+}
+
+/* ===== Stories ===== */
+const ST = {
+  ph: ["🎣 Link de phishing", [
+    "Primești un mesaj: „Contul tău va fi șters în 30 de minute! Confirmă aici.” Urgența e prima armă.",
+    "Linkul duce la o pagină identică cu cea reală, dar adresa e alta (ex: <code>login-securizat.info</code>). Aspectul nu dovedește nimic.",
+    "Scrii utilizatorul și parola. Datele pleacă la atacator, nu la site.",
+    "Pagina te redirecționează la site-ul real. Tu crezi că „a mers greu” și nu bănuiești nimic.",
+    "Atacatorul se loghează cu datele tale (uneori automat, în câteva secunde).",
+    "<b>Apărare:</b> citește domeniul de la dreapta spre stânga până la prima „/”, deschide site-urile din aplicația oficială sau din favorite, folosește passkeys sau un manager de parole (nu completează pe domenii false)."
+  ]],
+  se: ["🍪 Sesiunea furată", [
+    "Te loghezi corect: parolă, poate și 2FA.",
+    "Serverul îți dă un <b>token de sesiune</b> (un cookie), „biletul” tău de intrare.",
+    "La fiecare click, browserul trimite biletul. Serverul nu mai cere parola.",
+    "Cine copiază biletul <b>devine tu</b>, fără parolă și fără cod 2FA.",
+    "Cum se fură: malware sau extensii false de browser, XSS pe un site prost făcut, Wi-Fi fără HTTPS, calculator public cu sesiune rămasă deschisă.",
+    "<b>Apărare:</b> cookie-uri HttpOnly și Secure, sesiuni care expiră, „Deconectează-te” pe calculatoare publice, extensii doar din surse sigure, antivirus."
+  ]],
+  rs: ["📧 Resetarea parolei", [
+    "Atacatorul nu știe parola, dar apasă „Am uitat parola”.",
+    "Site-ul trimite un link de resetare <b>pe e-mailul tău</b>.",
+    "Dacă atacatorul are acces la e-mailul tău, apasă linkul și își pune o parolă nouă.",
+    "Contul de e-mail e <b>cheia-master</b> pentru toate celelalte conturi.",
+    "<b>Apărare:</b> e-mail cu parolă unică și lungă, plus 2FA obligatoriu, verifică periodic dispozitivele conectate."
+  ]]
+};
+let cs = null, ci = 0;
+function story(k) { cs = k; ci = 0; rn(); }
+function mv(d) {
+  if (!cs) return;
+  ci = Math.max(0, Math.min(ST[cs][1].length - 1, ci + d));
+  rn();
+}
+function rn() {
+  const [t, s] = ST[cs];
+  $("st").innerHTML = "<b>" + t + "</b><br>" + s[ci];
+  $("sn").textContent = `pasul ${ci + 1} din ${s.length}`;
+}
+
+/* ===== Credential stuffing ===== */
+function stuff() {
+  const same = $("same").checked, f = $("twofa").checked;
+  const sites = [
+    ["🎮 Forum vechi", "SPART", false],
+    ["🕹️ Joc online", "joc", true],
+    ["📧 E-mail", "mail", true]
+  ];
+  $("sg").innerHTML = sites.map(([n, k, tf]) => {
+    let r;
+    if (k === "SPART") r = '<span class="no">💥 parolă scursă</span>';
+    else if (!same) r = '<span class="ok">✅ parolă diferită: negăsită în lista testată</span>';
+    else if (f && tf) r = '<span class="ok">🛡️ parola e bună, dar 2FA blochează</span>';
+    else r = '<span class="no">💥 cont preluat (aceeași parolă)</span>';
+    return `<div class="card"><b>${n}</b><br>${r}</div>`;
+  }).join("");
+}
+
+/* ===== Self score ===== */
+const CK = [
+  "Parole de minim 12 caractere",
+  "O parolă diferită pe fiecare cont",
+  "Folosesc un manager de parole",
+  "2FA pe e-mail",
+  "2FA pe conturile importante",
+  "Verific adresa înainte să scriu parola",
+  "Nu dau codul primit prin SMS nimănui",
+  "Mă deconectez de pe calculatoare publice"
+];
+$("ck").innerHTML = CK.map((c, i) =>
+  `<label style="display:block;margin:6px 0"><input type="checkbox" onchange="sc()"> ${c}</label>`
+).join("");
+function sc() {
+  const n = [...document.querySelectorAll("#ck input")].filter(x => x.checked).length;
+  $("kb").style.width = n / CK.length * 100 + "%";
+  $("ks").textContent = n + "/" + CK.length + " - " +
+    (n < 3 ? "ușor de spart. Începe cu parole unice și 2FA." :
+     n < 6 ? "bine, dar mai ai câteva găuri." :
+             "foarte bine! Ești o țintă dificilă.");
+}
+
+/* ===== Init ===== */
+hashIt();
+pipe();
+build();
+stuff();
+sc();
+</script>
+</body>
+</html>
